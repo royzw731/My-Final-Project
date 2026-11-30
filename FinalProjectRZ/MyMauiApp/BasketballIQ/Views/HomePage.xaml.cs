@@ -11,7 +11,9 @@ public partial class HomePage : ContentPage
         InitializeComponent();
         BindingContext = _viewModel = viewModel;
     }
-
+    /// <summary>
+    /// //
+    /// </summary>
     protected override void OnAppearing()
     {
         base.OnAppearing();
