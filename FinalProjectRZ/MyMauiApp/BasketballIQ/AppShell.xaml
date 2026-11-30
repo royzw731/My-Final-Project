@@ -1,14 +1,96 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<Shell
-    x:Class="BasketballIQ.AppShell"
-    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:BasketballIQ"
-    Title="BasketballIQ">
+<Shell x:Class="BasketballIQ.AppShell"
+       xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:BasketballIQ.Views"
+       FlowDirection="RightToLeft"
+       Shell.FlyoutBehavior="Flyout"
+       Shell.BackgroundColor="{StaticResource Primary}"
+       Shell.ForegroundColor="White"
+       Shell.TitleColor="White"
+       Shell.FlyoutBackgroundColor="White">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <!-- כותרת התפריט -->
+    <Shell.FlyoutHeader>
+        <Grid HeightRequest="190" Padding="24">
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#2F8FD8" Offset="0" />
+                    <GradientStop Color="#1B5E96" Offset="1" />
+                </LinearGradientBrush>
+            </Grid.Background>
+            <VerticalStackLayout VerticalOptions="End" Spacing="4">
+                <Border WidthRequest="64" HeightRequest="64" BackgroundColor="White"
+                        Stroke="Transparent" StrokeShape="RoundRectangle 32" HorizontalOptions="Start">
+                    <Label Text="🏀" FontSize="34" HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+                <Label Text="Basketball IQ" FontSize="25" FontAttributes="Bold" TextColor="White" Margin="0,8,0,0" />
+                <Label Text="Know the Rules. Master the Game" FontSize="12" TextColor="#DDF0FF" />
+            </VerticalStackLayout>
+        </Grid>
+    </Shell.FlyoutHeader>
 
+    <!-- עיצוב פריט בתפריט (הפריט הנבחר מודגש) -->
+    <Shell.ItemTemplate>
+        <DataTemplate>
+            <Grid HeightRequest="54" Padding="22,0">
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroup Name="CommonStates">
+                        <VisualState Name="Normal" />
+                        <VisualState Name="Selected">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="{StaticResource PrimaryLight}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateManager.VisualStateGroups>
+                <Label Text="{Binding Title}" VerticalOptions="Center" FontSize="17"
+                       FontAttributes="Bold" TextColor="{StaticResource PrimaryDark}" />
+            </Grid>
+        </DataTemplate>
+    </Shell.ItemTemplate>
+
+    <!-- עיצוב פריט ההתנתקות -->
+    <Shell.MenuItemTemplate>
+        <DataTemplate>
+            <Grid HeightRequest="54" Padding="22,0">
+                <Label Text="{Binding Text}" VerticalOptions="Center" FontSize="17"
+                       FontAttributes="Bold" TextColor="{StaticResource Error}" />
+            </Grid>
+        </DataTemplate>
+    </Shell.MenuItemTemplate>
+
+    <ShellContent Route="SplashPage"
+                  ContentTemplate="{DataTemplate views:SplashPage}"
+                  FlyoutItemIsVisible="False" />
+    <ShellContent Route="LoginPage"
+                  ContentTemplate="{DataTemplate views:LoginPage}"
+                  FlyoutItemIsVisible="False" />
+    <ShellContent Route="RegisterPage"
+                  ContentTemplate="{DataTemplate views:RegisterPage}"
+                  FlyoutItemIsVisible="False" />
+
+    <FlyoutItem Title="🏠   ראשי" Route="HomePage">
+        <ShellContent ContentTemplate="{DataTemplate views:HomePage}" />
+    </FlyoutItem>
+    <FlyoutItem Title="📖   חוקת הכדורסל" Route="RulesPage">
+        <ShellContent ContentTemplate="{DataTemplate views:RulesPage}" />
+    </FlyoutItem>
+    <FlyoutItem Title="✏️   תרגול" Route="PracticeTopicsPage">
+        <ShellContent ContentTemplate="{DataTemplate views:PracticeTopicsPage}" />
+    </FlyoutItem>
+    <FlyoutItem Title="📝   מבחנים" Route="TestsPage">
+        <ShellContent ContentTemplate="{DataTemplate views:TestsPage}" />
+    </FlyoutItem>
+    <FlyoutItem Title="📈   התקדמות אישית" Route="ProgressPage">
+        <ShellContent ContentTemplate="{DataTemplate views:ProgressPage}" />
+    </FlyoutItem>
+    <FlyoutItem Title="🎬   סרטוני הדרכה" Route="VideosPage">
+        <ShellContent ContentTemplate="{DataTemplate views:VideosPage}" />
+    </FlyoutItem>
+    <FlyoutItem Title="⚙️   הגדרות" Route="SettingsPage">
+        <ShellContent ContentTemplate="{DataTemplate views:SettingsPage}" />
+    </FlyoutItem>
+
+    <MenuItem Text="🚪   התנתקות" Clicked="OnLogoutClicked" />
 </Shell>

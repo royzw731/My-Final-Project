@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="BasketballIQ.Views.RegisterPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:BasketballIQ.ViewModels"
+             xmlns:models="clr-namespace:BasketballIQ.Models"
+             x:DataType="vm:RegisterViewModel"
+             Title="{Binding Title}"
+             Shell.NavBarIsVisible="False"
+             Shell.FlyoutBehavior="Disabled">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="28" Spacing="14">
+            <Label Text="יצירת חשבון חדש" Style="{StaticResource TitleLabel}" HorizontalOptions="Center" Margin="0,20,0,0" />
+            <Label Text="הצטרפו ללמוד את חוקת הכדורסל" Style="{StaticResource MutedLabel}" HorizontalOptions="Center" Margin="0,0,0,10" />
+
+            <Border Style="{StaticResource InputBorder}">
+                <Entry Placeholder="שם מלא" Text="{Binding FullName}" />
+            </Border>
+            <Border Style="{StaticResource InputBorder}">
+                <Entry Placeholder="שם משתמש" Text="{Binding Username}" />
+            </Border>
+            <Border Style="{StaticResource InputBorder}">
+                <Entry Placeholder="כתובת דואר אלקטרוני" Keyboard="Email" Text="{Binding Email}" />
+            </Border>
+            <Border Style="{StaticResource InputBorder}">
+                <Entry Placeholder="סיסמה" IsPassword="True" Text="{Binding Password}" />
+            </Border>
+
+            <Label Text="סוג משתמש" Style="{StaticResource MutedLabel}" />
+            <Border Style="{StaticResource InputBorder}">
+                <Picker Title="בחר סוג משתמש"
+                        ItemsSource="{Binding UserTypes}"
+                        SelectedItem="{Binding SelectedUserType}" />
+            </Border>
+
+            <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}"
+                   TextColor="{StaticResource Error}" HorizontalTextAlignment="Center" />
+
+            <Button Text="הרשמה" Style="{StaticResource PrimaryButton}" Command="{Binding RegisterCommand}" />
+            <Button Text="חזרה להתחברות" Style="{StaticResource SecondaryButton}" Command="{Binding BackToLoginCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

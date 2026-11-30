@@ -1,3 +1,5 @@
 <Solution>
-  <Project Path="BasketballIQ/BasketballIQ.csproj" />
+  <Project Path="BasketballIQ/BasketballIQ.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
 </Solution>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="BasketballIQ.Views.PracticeTopicsPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:BasketballIQ.ViewModels"
+             xmlns:models="clr-namespace:BasketballIQ.Models"
+             x:DataType="vm:PracticeTopicsViewModel"
+             Title="{Binding Title}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="🏠 ראשי" Command="{Binding HomeCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+
+            <Label Text="רמת קושי" Style="{StaticResource SectionLabel}" />
+            <Border Style="{StaticResource InputBorder}">
+                <Picker Title="בחר רמת קושי"
+                        ItemsSource="{Binding Difficulties}"
+                        SelectedItem="{Binding SelectedDifficulty}" />
+            </Border>
+
+            <Label Text="בחרו נושא לתרגול" Style="{StaticResource SectionLabel}" Margin="0,8,0,0" />
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Categories}" Spacing="10">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:CategoryModel">
+                        <Border Style="{StaticResource Card}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PracticeTopicsViewModel}}, Path=StartPracticeCommand}"
+                                    CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                                <Label Grid.Column="0" Text="{Binding Icon}" FontSize="30" VerticalOptions="Center" />
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                    <Label Text="{Binding CategoryName}" FontAttributes="Bold" />
+                                    <Label Text="{Binding Description}" Style="{StaticResource MutedLabel}" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="2" Text="‹" FontSize="30"
+                                       TextColor="{StaticResource Primary}" VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

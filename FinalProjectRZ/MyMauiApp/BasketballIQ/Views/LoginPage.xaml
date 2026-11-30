@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="BasketballIQ.Views.LoginPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:BasketballIQ.ViewModels"
+             xmlns:models="clr-namespace:BasketballIQ.Models"
+             x:DataType="vm:LoginViewModel"
+             Title="{Binding Title}"
+             Shell.NavBarIsVisible="False"
+             Shell.FlyoutBehavior="Disabled">
+
+    <ScrollView>
+        <VerticalStackLayout VerticalOptions="Center" Padding="28" Spacing="16">
+            <Label Text="🏀" FontSize="64" HorizontalOptions="Center" />
+            <Label Text="Basketball IQ" Style="{StaticResource TitleLabel}" HorizontalOptions="Center" />
+            <Label Text="התחברות לחשבון" Style="{StaticResource MutedLabel}" HorizontalOptions="Center" Margin="0,0,0,10" />
+
+            <Border Style="{StaticResource InputBorder}">
+                <Entry Placeholder="שם משתמש" Text="{Binding Username}" />
+            </Border>
+
+            <Border Style="{StaticResource InputBorder}">
+                <Entry Placeholder="סיסמה" IsPassword="True" Text="{Binding Password}" />
+            </Border>
+
+            <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}"
+                   TextColor="{StaticResource Error}" HorizontalTextAlignment="Center" />
+
+            <ActivityIndicator IsRunning="{Binding IsLoading}" IsVisible="{Binding IsLoading}"
+                               Color="{StaticResource Primary}" />
+
+            <Button Text="התחברות" Style="{StaticResource PrimaryButton}" Command="{Binding LoginCommand}" />
+            <Button Text="אין לך חשבון? הרשמה" Style="{StaticResource SecondaryButton}"
+                    Command="{Binding GoToRegisterCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

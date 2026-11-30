@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="BasketballIQ.Views.PracticePage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:BasketballIQ.ViewModels"
+             xmlns:models="clr-namespace:BasketballIQ.Models"
+             x:DataType="vm:PracticeViewModel"
+             Title="{Binding Title}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="🏠 ראשי" Command="{Binding HomeCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="16" RowSpacing="12">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="2">
+            <Label Text="{Binding CategoryName}" Style="{StaticResource SectionLabel}" />
+            <Label Text="{Binding QuestionNumber}" Style="{StaticResource MutedLabel}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1" Style="{StaticResource Card}">
+            <Label Text="{Binding CurrentQuestion.QuestionText}" FontSize="18" LineHeight="1.3" />
+        </Border>
+
+        <CollectionView Grid.Row="2"
+                        ItemsSource="{Binding CurrentQuestion.Answers}"
+                        SelectionMode="Single"
+                        SelectedItem="{Binding SelectedAnswer}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:AnswerModel">
+                    <Border Style="{StaticResource Card}" Margin="0,5" Padding="14">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup Name="CommonStates">
+                                <VisualState Name="Normal" />
+                                <VisualState Name="Selected">
+                                    <VisualState.Setters>
+                                        <Setter Property="BackgroundColor" Value="{StaticResource PrimaryLight}" />
+                                        <Setter Property="Stroke" Value="{StaticResource Primary}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <Label Text="{Binding AnswerText}" />
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <VerticalStackLayout Grid.Row="3" Spacing="10">
+            <Label Text="{Binding FeedbackMessage}" IsVisible="{Binding IsAnswerChecked}"
+                   TextColor="{Binding FeedbackColor}" FontSize="20" FontAttributes="Bold"
+                   HorizontalTextAlignment="Center" />
+
+            <Button Text="אישור תשובה" Style="{StaticResource PrimaryButton}"
+                    Command="{Binding CheckAnswerCommand}" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10" IsVisible="{Binding IsAnswerChecked}">
+                <Button Grid.Column="0" Text="הסבר מלא" Style="{StaticResource SecondaryButton}"
+                        Command="{Binding ShowExplanationCommand}" />
+                <Button Grid.Column="1" Text="שאלה הבאה" Style="{StaticResource SecondaryButton}"
+                        Command="{Binding NextQuestionCommand}" />
+            </Grid>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

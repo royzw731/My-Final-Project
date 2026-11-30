@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="BasketballIQ.Views.TestsPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:BasketballIQ.ViewModels"
+             xmlns:models="clr-namespace:BasketballIQ.Models"
+             x:DataType="vm:TestsViewModel"
+             Title="{Binding Title}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="🏠 ראשי" Command="{Binding HomeCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+            <Label Text="בחרו מבחן" Style="{StaticResource SectionLabel}" />
+            <Label Text="כל מבחן מוגבל בזמן. בסיומו תקבלו ציון וניתוח ביצועים." Style="{StaticResource MutedLabel}" />
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Tests}" Spacing="12">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:TestModel">
+                        <Border Style="{StaticResource Card}">
+                            <VerticalStackLayout Spacing="10">
+                                <Label Text="{Binding TestName}" FontSize="19" FontAttributes="Bold" />
+                                <HorizontalStackLayout Spacing="18">
+                                    <Label Text="{Binding QuestionsText, StringFormat='📋 {0}'}" Style="{StaticResource MutedLabel}" />
+                                    <Label Text="{Binding TimeLimitText, StringFormat='⏱ {0}'}" Style="{StaticResource MutedLabel}" />
+                                </HorizontalStackLayout>
+                                <Button Text="התחל מבחן" Style="{StaticResource PrimaryButton}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TestsViewModel}}, Path=StartTestCommand}"
+                                        CommandParameter="{Binding .}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

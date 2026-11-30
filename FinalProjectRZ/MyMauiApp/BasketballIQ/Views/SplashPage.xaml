@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="BasketballIQ.Views.SplashPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:BasketballIQ.ViewModels"
+             xmlns:models="clr-namespace:BasketballIQ.Models"
+             x:DataType="vm:SplashViewModel"
+             Title="{Binding Title}"
+             BackgroundColor="{StaticResource Primary}"
+             Shell.NavBarIsVisible="False"
+             Shell.FlyoutBehavior="Disabled">
+
+    <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="14" Padding="30">
+        <Label Text="🏀" FontSize="100" HorizontalOptions="Center" />
+        <Label Text="{Binding AppName}" FontSize="36" FontAttributes="Bold"
+               TextColor="White" HorizontalOptions="Center" />
+        <Label Text="{Binding Slogan}" FontSize="16" TextColor="#E3F3FF"
+               HorizontalTextAlignment="Center" />
+        <ActivityIndicator IsRunning="True" Color="White" Margin="0,36,0,0" />
+    </VerticalStackLayout>
+</ContentPage>

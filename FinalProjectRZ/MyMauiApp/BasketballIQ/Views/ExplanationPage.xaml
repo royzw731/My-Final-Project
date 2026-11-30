@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="BasketballIQ.Views.ExplanationPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:BasketballIQ.ViewModels"
+             xmlns:models="clr-namespace:BasketballIQ.Models"
+             x:DataType="vm:ExplanationViewModel"
+             Title="{Binding Title}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="🏠 ראשי" Command="{Binding HomeCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Label Text="{Binding ResultText}" TextColor="{Binding ResultColor}"
+                   FontSize="30" FontAttributes="Bold" HorizontalOptions="Center" />
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="התשובה הנכונה" Style="{StaticResource MutedLabel}" />
+                    <Label Text="{Binding CorrectAnswer}" FontSize="18" FontAttributes="Bold"
+                           TextColor="{StaticResource Success}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="הסבר מקצועי" Style="{StaticResource SectionLabel}" />
+                    <Label Text="{Binding Explanation}" LineHeight="1.4" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="הפניה לחוקה" Style="{StaticResource MutedLabel}" />
+                    <Label Text="{Binding RuleReference}" FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDark}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="חזרה לתרגול" Style="{StaticResource PrimaryButton}" Command="{Binding BackCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

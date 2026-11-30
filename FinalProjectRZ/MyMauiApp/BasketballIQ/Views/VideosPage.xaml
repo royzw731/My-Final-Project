@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="BasketballIQ.Views.VideosPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:BasketballIQ.ViewModels"
+             xmlns:models="clr-namespace:BasketballIQ.Models"
+             x:DataType="vm:VideosViewModel"
+             Title="{Binding Title}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="🏠 ראשי" Command="{Binding HomeCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+
+            <Border BackgroundColor="#12304A" Stroke="#12304A" HeightRequest="200"
+                    StrokeShape="RoundRectangle 16">
+                <VerticalStackLayout VerticalOptions="Center" Spacing="6">
+                    <Label Text="▶" FontSize="56" TextColor="White" HorizontalOptions="Center" />
+                    <Label Text="נגן וידאו" TextColor="#9FB8CC" FontSize="13" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="{Binding SelectedVideo.VideoTitle}" Style="{StaticResource SectionLabel}" />
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="תיאור האירוע" Style="{StaticResource MutedLabel}" />
+                    <Label Text="{Binding SelectedVideo.Description}" LineHeight="1.4" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="כל הסרטונים" Style="{StaticResource SectionLabel}" Margin="0,6,0,0" />
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Videos}" Spacing="10">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:VideoModel">
+                        <Border Style="{StaticResource Card}" Padding="14,12">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:VideosViewModel}}, Path=SelectVideoCommand}"
+                                    CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                                <Label Grid.Column="0" Text="🎬" FontSize="26" VerticalOptions="Center" />
+                                <Label Grid.Column="1" Text="{Binding VideoTitle}" FontAttributes="Bold" VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
