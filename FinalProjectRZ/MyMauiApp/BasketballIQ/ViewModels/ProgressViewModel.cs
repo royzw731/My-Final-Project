@@ -43,7 +43,7 @@ public class ProgressViewModel : BaseViewModel
         Title = "התקדמות אישית";
     }
 
-    /// <summary>טוען את נתוני ההתקדמות של המשתמש המחובר. משתמש חדש מתחיל מאפס.</summary>
+
     public void Refresh()
     {
         var user = _session.CurrentUser;

@@ -42,7 +42,7 @@ public class SettingsViewModel : BaseViewModel
         });
     }
 
-    /// <summary>טוען את פרטי המשתמש המחובר.</summary>
+   
     public void Refresh()
     {
         var user = _session.CurrentUser;

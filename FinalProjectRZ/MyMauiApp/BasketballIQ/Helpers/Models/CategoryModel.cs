@@ -3,7 +3,6 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace BasketballIQ.Models;
 
-/// <summary>טבלת הקטגוריות (נושאים) בחוקת הכדורסל.</summary>
 [SQLite.Table("Categories")]
 public class CategoryModel
 {
@@ -15,7 +14,7 @@ public class CategoryModel
 
     public string Description { get; set; } = string.Empty;
 
-    /// <summary>אייקון להצגה בלבד – לא נשמר בטבלה.</summary>
+    
     [Ignore]
     public string Icon { get; set; } = "🏀";
 }

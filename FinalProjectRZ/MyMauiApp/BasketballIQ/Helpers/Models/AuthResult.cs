@@ -1,6 +1,6 @@
 ﻿namespace BasketballIQ.Models;
 
-/// <summary>תוצאת פעולת הרשמה / התחברות / עדכון: הצלחה, הודעה ומשתמש.</summary>
+
 public class AuthResult
 {
     public bool IsSuccess { get; set; }

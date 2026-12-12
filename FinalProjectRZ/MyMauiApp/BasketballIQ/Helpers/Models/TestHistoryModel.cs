@@ -1,6 +1,5 @@
 ﻿namespace BasketballIQ.Models;
 
-/// <summary>מודל לא טבלאי: שורה בהיסטוריית המבחנים (מחושב מ-TestAttempts + Tests).</summary>
 public class TestHistoryModel
 {
     public string TestName { get; set; } = string.Empty;

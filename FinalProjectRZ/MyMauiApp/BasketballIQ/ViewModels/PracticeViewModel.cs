@@ -97,7 +97,7 @@ public class PracticeViewModel : BaseViewModel
         OnPropertyChanged(nameof(QuestionNumber));
     }
 
-    /// <summary>בודק את התשובה, מציג משוב ושומר אותה בהיסטוריה של המשתמש המחובר.</summary>
+    
     private void CheckAnswer()
     {
         if (SelectedAnswer is null || CurrentQuestion is null || IsAnswerChecked) return;
@@ -110,7 +110,7 @@ public class PracticeViewModel : BaseViewModel
             UserID = _session.CurrentUser?.UserID ?? 0,
             QuestionID = CurrentQuestion.QuestionID,
             AnswerID = SelectedAnswer.AnswerID,
-            AttemptID = null,   // תרגול – לא חלק ממבחן
+            AttemptID = null,  
             IsCorrect = correct
         });
 

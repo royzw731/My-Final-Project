@@ -1,6 +1,6 @@
 ﻿namespace BasketballIQ.Models;
 
-/// <summary>DTO: נתוני ההתקדמות של משתמש. מחושבים מהתשובות ואינם נשמרים בטבלה.</summary>
+
 public class ProgressStats
 {
     public int AnsweredQuestions { get; set; }

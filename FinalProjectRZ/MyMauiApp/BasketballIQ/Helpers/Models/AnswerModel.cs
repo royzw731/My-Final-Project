@@ -3,7 +3,6 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace BasketballIQ.Models;
 
-/// <summary>טבלת התשובות האפשריות. מפתח זר: QuestionID → Questions.</summary>
 [SQLite.Table("Answers")]
 public class AnswerModel
 {

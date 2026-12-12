@@ -1,6 +1,5 @@
 ﻿namespace BasketballIQ.Models;
 
-/// <summary>אפשרויות המיון של שאלות במסך התרגול.</summary>
 public enum QuestionSortOption
 {
     Default,
@@ -8,7 +7,6 @@ public enum QuestionSortOption
     Alphabetical
 }
 
-/// <summary>מודל עזר: קריטריוני חיפוש וסינון שאלות (מוגש ל-ViewModel כאובייקט אחד).</summary>
 public class QuestionFilterCriteria
 {
     public string SearchText { get; set; } = string.Empty;

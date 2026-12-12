@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace BasketballIQ.Models;
 
-/// <summary>טבלת המשתמשים. הסיסמה נשמרת כ-Hash עם Salt ולא כטקסט.</summary>
+
 [SQLite.Table("Users")]
 public class User
 {
@@ -19,10 +19,10 @@ public class User
     [Unique, NotNull]
     public string Email { get; set; } = string.Empty;
 
-    /// <summary>סוג המשתמש כפי שנבחר בהרשמה (שופט / מאמן / שחקן / חובב).</summary>
+  
     public string UserType { get; set; } = string.Empty;
 
-    /// <summary>הרשאה: Guest / Registered / Admin.</summary>
+    
     [Indexed, NotNull]
     public string Role { get; set; } = UserRoles.Registered;
 
@@ -34,7 +34,7 @@ public class User
 
     public DateTime CreatedAt { get; set; } = DateTime.Now;
 
-    // --- מאפיינים מחושבים לתצוגה בלבד ---
+
     [Ignore]
     public bool IsAdmin => Role == UserRoles.Admin;
 

@@ -3,7 +3,6 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace BasketballIQ.Models;
 
-/// <summary>טבלת ניסיונות מבחן – כל פעם שמשתמש ביצע מבחן. מפתחות זרים: UserID, TestID.</summary>
 [SQLite.Table("TestAttempts")]
 public class TestAttempt
 {

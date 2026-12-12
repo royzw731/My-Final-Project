@@ -3,10 +3,6 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace BasketballIQ.Models;
 
-/// <summary>
-/// טבלת התשובות שהמשתמש נתן (בתרגול או במבחן). ממנה מחושבת ההתקדמות האישית.
-/// AttemptID ריק (null) כשהתשובה ניתנה בתרגול ולא במבחן.
-/// </summary>
 [SQLite.Table("UserAnswers")]
 public class UserAnswer
 {

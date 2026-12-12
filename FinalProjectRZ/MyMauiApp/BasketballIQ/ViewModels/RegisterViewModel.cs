@@ -51,7 +51,7 @@ public class RegisterViewModel : BaseViewModel
 
     private async Task RegisterAsync()
     {
-        // בדיקת תקינות, ייחודיות שם המשתמש והדוא"ל, והצפנת הסיסמה – בתוך UserService
+ 
         var result = _users.Register(FullName, Username, Email, Password, SelectedUserType);
         if (!result.IsSuccess)
         {

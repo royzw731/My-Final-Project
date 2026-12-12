@@ -2,7 +2,6 @@ using BasketballIQ.Models;
 
 namespace BasketballIQ.Helpers;
 
-/// <summary>נתוני דוגמה סטטיים. בשלב הבא יוחלפו בנתונים מהשרת.</summary>
 public static class SampleData
 {
     public static List<CategoryModel> GetCategories() => new()

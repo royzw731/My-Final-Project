@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace BasketballIQ.Models;
 
-/// <summary>טבלת המבחנים.</summary>
+
 [SQLite.Table("Tests")]
 public class TestModel
 {
@@ -15,7 +15,7 @@ public class TestModel
 
     public int NumberOfQuestions { get; set; }
 
-    /// <summary>מגבלת זמן בדקות.</summary>
+  
     public int TimeLimit { get; set; }
 
     [Ignore]

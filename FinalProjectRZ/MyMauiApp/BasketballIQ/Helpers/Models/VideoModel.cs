@@ -3,7 +3,6 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace BasketballIQ.Models;
 
-/// <summary>טבלת סרטוני ההדרכה. מפתח זר: CategoryID → Categories.</summary>
 [SQLite.Table("Videos")]
 public class VideoModel
 {

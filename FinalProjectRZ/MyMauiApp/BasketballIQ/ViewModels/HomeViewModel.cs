@@ -47,7 +47,7 @@ public class HomeViewModel : BaseViewModel
         NavigateToVideosCommand = new Command(async () => await Shell.Current.GoToAsync("//" + Routes.Videos));
     }
 
-    /// <summary>נקרא בכל הצגה של המסך: שם המשתמש המחובר והתקדמות עדכנית.</summary>
+    
     public void Refresh()
     {
         var user = _session.CurrentUser;
