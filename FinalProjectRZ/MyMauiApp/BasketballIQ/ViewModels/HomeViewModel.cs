@@ -47,12 +47,13 @@ public class HomeViewModel : BaseViewModel
         NavigateToVideosCommand = new Command(async () => await Shell.Current.GoToAsync("//" + Routes.Videos));
     }
 
+    /// <summary>נקרא בכל הצגה של המסך: שם המשתמש המחובר והתקדמות עדכנית.</summary>
     public void Refresh()
     {
         var user = _session.CurrentUser;
         UserName = user?.Username ?? string.Empty;
 
-        var stats = user is null ? new ProgressStats() : _progress.GetStats(user.Username);
+        var stats = user is null ? new ProgressStats() : _progress.GetStats(user.UserID);
         ProgressValue = stats.OverallProgress;
         UserProgress = stats.AnsweredQuestions == 0
             ? "עוד לא התחלת – בחרו נושא ותרגלו"

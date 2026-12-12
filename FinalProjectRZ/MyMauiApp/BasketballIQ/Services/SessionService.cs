@@ -2,6 +2,7 @@
 
 namespace BasketballIQ.Services;
 
+/// <summary>המשתמש המחובר כרגע. נשמר גם בין הפעלות של האפליקציה עד להתנתקות.</summary>
 public class SessionService
 {
     private const string Key = "current_username";
@@ -9,20 +10,22 @@ public class SessionService
 
     public SessionService(UserService users) => _users = users;
 
-    public UserAccount? CurrentUser { get; private set; }
+    /// <summary>המשתמש המחובר – נשמר ב-AppSession (זיכרון).</summary>
+    public User? CurrentUser => AppSession.CurrentUser;
 
-    public void SignIn(UserAccount user)
+    public void SignIn(User user)
     {
-        CurrentUser = user;
+        AppSession.CurrentUser = user;
         Preferences.Default.Set(Key, user.Username);
     }
 
     public void SignOut()
     {
-        CurrentUser = null;
+        AppSession.CurrentUser = null;
         Preferences.Default.Remove(Key);
     }
 
+    /// <summary>משחזר משתמש שהתחבר בהפעלה קודמת.</summary>
     public bool TryRestore()
     {
         var name = Preferences.Default.Get(Key, string.Empty);
@@ -35,7 +38,7 @@ public class SessionService
             return false;
         }
 
-        CurrentUser = user;
+        AppSession.CurrentUser = user;
         return true;
     }
 }

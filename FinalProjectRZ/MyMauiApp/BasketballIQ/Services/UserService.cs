@@ -4,19 +4,18 @@ using BasketballIQ.Models;
 
 namespace BasketballIQ.Services;
 
-public record AuthResult(bool Success, string Message, UserAccount? User = null);
-
+/// <summary>הרשמה, התחברות ועדכון פרטי משתמש. בשלב הבא יוחלף בקריאות ל-Web API.</summary>
 public class UserService
 {
     private const string FileName = "users";
     private const int MaxFailedAttempts = 5;
     private static readonly TimeSpan LockDuration = TimeSpan.FromMinutes(1);
 
-    private readonly List<UserAccount> _users = LocalStorage.Load<UserAccount>(FileName);
+    private readonly List<User> _users = LocalStorage.Load<User>(FileName);
     private readonly Dictionary<string, (int Count, DateTime LockedUntil)> _failed =
         new(StringComparer.OrdinalIgnoreCase);
 
-    public UserAccount? FindByUsername(string username) =>
+    public User? FindByUsername(string username) =>
         _users.FirstOrDefault(u => string.Equals(u.Username, username.Trim(), StringComparison.OrdinalIgnoreCase));
 
     public AuthResult Register(string fullName, string username, string email, string password, string userType)
@@ -38,8 +37,10 @@ public class UserService
             return Fail("כתובת הדואר האלקטרוני כבר רשומה במערכת");
 
         var (hash, salt) = PasswordHasher.Hash(password);
-        var user = new UserAccount
+        var user = new User
         {
+            Role = UserRoles.Registered,
+            CreatedAt = DateTime.Now,
             UserID = _users.Count == 0 ? 1 : _users.Max(u => u.UserID) + 1,
             FullName = fullName,
             Username = username,
@@ -51,7 +52,7 @@ public class UserService
 
         _users.Add(user);
         Save();
-        return new AuthResult(true, string.Empty, user);
+        return AuthResult.Ok(user);
     }
 
     public AuthResult Login(string username, string password)
@@ -72,10 +73,10 @@ public class UserService
         }
 
         _failed.Remove(username);
-        return new AuthResult(true, string.Empty, user);
+        return AuthResult.Ok(user);
     }
 
-    public AuthResult UpdateDetails(UserAccount user, string fullName, string email)
+    public AuthResult UpdateDetails(User user, string fullName, string email)
     {
         fullName = fullName.Trim();
         email = email.Trim();
@@ -88,10 +89,10 @@ public class UserService
         user.FullName = fullName;
         user.Email = email;
         Save();
-        return new AuthResult(true, "הפרטים נשמרו בהצלחה", user);
+        return AuthResult.Ok(user, "הפרטים נשמרו בהצלחה");
     }
 
-    public AuthResult ChangePassword(UserAccount user, string currentPassword, string newPassword)
+    public AuthResult ChangePassword(User user, string currentPassword, string newPassword)
     {
         if (!PasswordHasher.Verify(currentPassword, user.PasswordHash, user.Salt))
             return Fail("הסיסמה הנוכחית שגויה");
@@ -103,7 +104,7 @@ public class UserService
         user.PasswordHash = hash;
         user.Salt = salt;
         Save();
-        return new AuthResult(true, "הסיסמה שונתה בהצלחה", user);
+        return AuthResult.Ok(user, "הסיסמה שונתה בהצלחה");
     }
 
     private static string? ValidatePassword(string password)
@@ -137,5 +138,5 @@ public class UserService
     }
 
     private void Save() => LocalStorage.Save(FileName, _users);
-    private static AuthResult Fail(string message) => new(false, message);
+    private static AuthResult Fail(string message) => AuthResult.Fail(message);
 }

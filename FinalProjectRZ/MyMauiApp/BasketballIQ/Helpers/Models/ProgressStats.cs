@@ -1,14 +1,6 @@
 ﻿namespace BasketballIQ.Models;
 
-public class AnswerRecord
-{
-    public string Username { get; set; } = string.Empty;
-    public int QuestionID { get; set; }
-    public int CategoryID { get; set; }
-    public bool IsCorrect { get; set; }
-    public DateTime Date { get; set; } = DateTime.Now;
-}
-
+/// <summary>DTO: נתוני ההתקדמות של משתמש. מחושבים מהתשובות ואינם נשמרים בטבלה.</summary>
 public class ProgressStats
 {
     public int AnsweredQuestions { get; set; }

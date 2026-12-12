@@ -42,6 +42,7 @@ public class LoginViewModel : BaseViewModel
         GoToRegisterCommand = new Command(async () => await Shell.Current.GoToAsync("//" + Routes.Register));
     }
 
+    /// <summary>מנקה את השדות כשהמסך מוצג (למשל אחרי התנתקות).</summary>
     public void Reset()
     {
         Username = string.Empty;
@@ -61,17 +62,18 @@ public class LoginViewModel : BaseViewModel
         ErrorMessage = string.Empty;
         await Task.Delay(300);
 
+        // בדיקה מול המשתמשים הרשומים: קיים משתמש, והסיסמה תואמת ל-Hash השמור
         var result = _users.Login(Username, Password);
         IsLoading = false;
 
-        if (!result.Success)
+        if (!result.IsSuccess)
         {
             Password = string.Empty;
-            ErrorMessage = result.Message;
+            ErrorMessage = result.ErrorMessage;
             return;
         }
 
-        _session.SignIn(result.User!);
+        _session.SignIn(result.AuthenticatedUser!);
         await Shell.Current.GoToAsync("//" + Routes.Home);
     }
 }

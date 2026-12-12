@@ -43,10 +43,11 @@ public class ProgressViewModel : BaseViewModel
         Title = "התקדמות אישית";
     }
 
+    /// <summary>טוען את נתוני ההתקדמות של המשתמש המחובר. משתמש חדש מתחיל מאפס.</summary>
     public void Refresh()
     {
         var user = _session.CurrentUser;
-        var stats = user is null ? new ProgressStats() : _progress.GetStats(user.Username);
+        var stats = user is null ? new ProgressStats() : _progress.GetStats(user.UserID);
 
         AverageScore = stats.AverageScore;
         CompletedTests = stats.CompletedTests;

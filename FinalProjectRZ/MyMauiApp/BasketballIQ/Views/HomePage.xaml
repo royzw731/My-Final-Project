@@ -10,7 +10,6 @@
     <ScrollView>
         <VerticalStackLayout Padding="18" Spacing="18">
 
-            <!-- כרטיס ברכה עם רקע מדורג -->
             <Border Style="{StaticResource Card}" Padding="22" Stroke="Transparent">
                 <Border.Background>
                     <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">

@@ -97,6 +97,7 @@ public class PracticeViewModel : BaseViewModel
         OnPropertyChanged(nameof(QuestionNumber));
     }
 
+    /// <summary>בודק את התשובה, מציג משוב ושומר אותה בהיסטוריה של המשתמש המחובר.</summary>
     private void CheckAnswer()
     {
         if (SelectedAnswer is null || CurrentQuestion is null || IsAnswerChecked) return;
@@ -104,11 +105,12 @@ public class PracticeViewModel : BaseViewModel
         var correct = SelectedAnswer.IsCorrect;
         if (correct) _correctCount++;
 
-        _progress.RecordAnswer(new AnswerRecord
+        _progress.RecordAnswer(new UserAnswer
         {
-            Username = _session.CurrentUser?.Username ?? string.Empty,
+            UserID = _session.CurrentUser?.UserID ?? 0,
             QuestionID = CurrentQuestion.QuestionID,
-            CategoryID = CurrentQuestion.CategoryID,
+            AnswerID = SelectedAnswer.AnswerID,
+            AttemptID = null,   // תרגול – לא חלק ממבחן
             IsCorrect = correct
         });
 

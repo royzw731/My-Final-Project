@@ -42,6 +42,7 @@ public class SettingsViewModel : BaseViewModel
         });
     }
 
+    /// <summary>טוען את פרטי המשתמש המחובר.</summary>
     public void Refresh()
     {
         var user = _session.CurrentUser;
@@ -58,18 +59,18 @@ public class SettingsViewModel : BaseViewModel
     {
         if (_session.CurrentUser is null) return;
         var result = _users.UpdateDetails(_session.CurrentUser, FullName, Email);
-        await Shell.Current.DisplayAlertAsync("הגדרות", result.Message, "אישור");
+        await Shell.Current.DisplayAlertAsync("הגדרות", result.IsSuccess ? result.Message : result.ErrorMessage, "אישור");
     }
 
     private async Task ChangePasswordAsync()
     {
         if (_session.CurrentUser is null) return;
         var result = _users.ChangePassword(_session.CurrentUser, CurrentPassword, NewPassword);
-        if (result.Success)
+        if (result.IsSuccess)
         {
             CurrentPassword = string.Empty;
             NewPassword = string.Empty;
         }
-        await Shell.Current.DisplayAlertAsync("הגדרות", result.Message, "אישור");
+        await Shell.Current.DisplayAlertAsync("הגדרות", result.IsSuccess ? result.Message : result.ErrorMessage, "אישור");
     }
 }
