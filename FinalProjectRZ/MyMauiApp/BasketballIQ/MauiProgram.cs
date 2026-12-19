@@ -11,10 +11,8 @@ public static class MauiProgram
         var builder = MauiApp.CreateBuilder();
         builder.UseMauiApp<App>();
 
-        builder.Services.AddSingleton<UserService>();
-        builder.Services.AddSingleton<SessionService>();
-        builder.Services.AddSingleton<QuestionBankService>();
-        builder.Services.AddSingleton<ProgressService>();
+     
+        builder.Services.AddSingleton<IDatabaseService, SQLiteDatabaseService>();
 
         builder.Services.AddTransient<SplashViewModel>();
         builder.Services.AddTransient<LoginViewModel>();

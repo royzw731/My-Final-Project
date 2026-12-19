@@ -1,13 +1,9 @@
 ﻿using BasketballIQ.Models;
-using BasketballIQ.Services;
 
 namespace BasketballIQ.ViewModels;
 
 public class ProgressViewModel : BaseViewModel
 {
-    private readonly SessionService _session;
-    private readonly ProgressService _progress;
-
     private double _averageScore;
     private int _completedTests;
     private double _successPercentage;
@@ -36,27 +32,21 @@ public class ProgressViewModel : BaseViewModel
     public List<string> StrongTopics { get => _strongTopics; private set => SetProperty(ref _strongTopics, value); }
     public List<string> WeakTopics { get => _weakTopics; private set => SetProperty(ref _weakTopics, value); }
 
-    public ProgressViewModel(SessionService session, ProgressService progress)
+    public ProgressViewModel()
     {
-        _session = session;
-        _progress = progress;
         Title = "התקדמות אישית";
     }
 
-
     public void Refresh()
     {
-        var user = _session.CurrentUser;
-        var stats = user is null ? new ProgressStats() : _progress.GetStats(user.UserID);
+        AverageScore = 0;
+        CompletedTests = 0;
+        SuccessPercentage = 0;
+        TestHistory = new();
+        StrongTopics = new();
+        WeakTopics = new();
 
-        AverageScore = stats.AverageScore;
-        CompletedTests = stats.CompletedTests;
-        SuccessPercentage = stats.SuccessPercentage;
-        TestHistory = stats.History;
-        StrongTopics = stats.StrongTopics;
-        WeakTopics = stats.WeakTopics;
-
-        _hasData = stats.AnsweredQuestions > 0;
+        _hasData = false;
         OnPropertyChanged(nameof(HasNoData));
     }
 }

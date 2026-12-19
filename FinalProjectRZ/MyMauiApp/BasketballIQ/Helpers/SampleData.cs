@@ -9,7 +9,7 @@ public static class SampleData
         new() { CategoryID = 1, Icon = "🟨", CategoryName = "עבירות אישיות",         Description = "מגע לא חוקי עם יריב" },
         new() { CategoryID = 2, Icon = "🟧", CategoryName = "עבירות טכניות",         Description = "התנהגות שאינה כוללת מגע" },
         new() { CategoryID = 3, Icon = "🟥", CategoryName = "עבירות בלתי ספורטיביות", Description = "מגע שאינו משחק לגיטימי בכדור" },
-        new() { CategoryID = 4, Icon = "👟", CategoryName = "צעדים",                   Description = "תנועה עם כדור ביד" },
+        new() { CategoryID = 4, Icon = "👟", CategoryName = "צעדים",                   Description = "תנועה חוקית ולא חוקית עם הכדור" },
         new() { CategoryID = 5, Icon = "🏀", CategoryName = "כדרור",                   Description = "הובלת הכדור והפרות כדרור" },
         new() { CategoryID = 6, Icon = "⏱️", CategoryName = "שעון זריקות",             Description = "זמן ההתקפה המותר" },
         new() { CategoryID = 7, Icon = "🎯", CategoryName = "זריקות עונשין",           Description = "ביצוע זריקות מקו העונשין" },

@@ -1,13 +1,13 @@
 ﻿using System.Windows.Input;
 using BasketballIQ.Helpers;
+using BasketballIQ.Models;
 using BasketballIQ.Services;
 
 namespace BasketballIQ.ViewModels;
 
 public class LoginViewModel : BaseViewModel
 {
-    private readonly UserService _users;
-    private readonly SessionService _session;
+    private readonly IDatabaseService _dbService;
 
     private string _username = string.Empty;
     private string _password = string.Empty;
@@ -33,16 +33,15 @@ public class LoginViewModel : BaseViewModel
     public ICommand LoginCommand { get; }
     public ICommand GoToRegisterCommand { get; }
 
-    public LoginViewModel(UserService users, SessionService session)
+    public LoginViewModel(IDatabaseService dbService)
     {
-        _users = users;
-        _session = session;
+        _dbService = dbService;
+
         Title = "התחברות";
         LoginCommand = new Command(async () => await LoginAsync());
         GoToRegisterCommand = new Command(async () => await Shell.Current.GoToAsync("//" + Routes.Register));
     }
 
-  
     public void Reset()
     {
         Username = string.Empty;
@@ -52,6 +51,9 @@ public class LoginViewModel : BaseViewModel
 
     private async Task LoginAsync()
     {
+        if (IsLoading)
+            return;
+
         if (string.IsNullOrWhiteSpace(Username) || string.IsNullOrWhiteSpace(Password))
         {
             ErrorMessage = "יש להזין שם משתמש וסיסמה";
@@ -60,20 +62,28 @@ public class LoginViewModel : BaseViewModel
 
         IsLoading = true;
         ErrorMessage = string.Empty;
-        await Task.Delay(300);
 
-       
-        var result = _users.Login(Username, Password);
-        IsLoading = false;
-
-        if (!result.IsSuccess)
+        try
         {
-            Password = string.Empty;
-            ErrorMessage = result.ErrorMessage;
-            return;
-        }
+            var result = await _dbService.ValidateUserAsync(Username.Trim(), Password);
 
-        _session.SignIn(result.AuthenticatedUser!);
-        await Shell.Current.GoToAsync("//" + Routes.Home);
+            if (!result.IsSuccess)
+            {
+                ErrorMessage = result.ErrorMessage;
+                return;
+            }
+
+        
+            AppSession.CurrentUser = result.AuthenticatedUser;
+            await Shell.Current.GoToAsync("//" + Routes.Home);
+        }
+        catch (Exception)
+        {
+            ErrorMessage = "אירעה שגיאה בהתחברות, נסו שוב";
+        }
+        finally
+        {
+            IsLoading = false;
+        }
     }
 }

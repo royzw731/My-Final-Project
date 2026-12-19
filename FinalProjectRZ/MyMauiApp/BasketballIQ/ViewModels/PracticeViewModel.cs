@@ -1,7 +1,6 @@
 ﻿using System.Windows.Input;
 using BasketballIQ.Helpers;
 using BasketballIQ.Models;
-using BasketballIQ.Services;
 
 namespace BasketballIQ.ViewModels;
 
@@ -9,10 +8,6 @@ namespace BasketballIQ.ViewModels;
 [QueryProperty(nameof(CategoryId), "categoryId")]
 public class PracticeViewModel : BaseViewModel
 {
-    private readonly QuestionBankService _bank;
-    private readonly SessionService _session;
-    private readonly ProgressService _progress;
-
     private List<QuestionModel> _questions = new();
     private int _index;
     private int _correctCount;
@@ -67,12 +62,8 @@ public class PracticeViewModel : BaseViewModel
     public ICommand NextQuestionCommand { get; }
     public ICommand ShowExplanationCommand { get; }
 
-    public PracticeViewModel(QuestionBankService bank, SessionService session, ProgressService progress)
+    public PracticeViewModel()
     {
-        _bank = bank;
-        _session = session;
-        _progress = progress;
-
         Title = "תרגול שאלות";
         CheckAnswerCommand = new Command(CheckAnswer, () => SelectedAnswer is not null && !IsAnswerChecked);
         NextQuestionCommand = new Command(async () => await NextQuestionAsync());
@@ -81,8 +72,8 @@ public class PracticeViewModel : BaseViewModel
 
     private void LoadQuestions()
     {
-        var rnd = new Random();
-        _questions = _bank.GetQuestions(_categoryId).OrderBy(_ => rnd.Next()).ToList();
+        // TODO: load the questions of _categoryId from IDatabaseService
+        _questions = new List<QuestionModel>();
         _index = 0;
         _correctCount = 0;
         ShowCurrent();
@@ -97,7 +88,6 @@ public class PracticeViewModel : BaseViewModel
         OnPropertyChanged(nameof(QuestionNumber));
     }
 
-    
     private void CheckAnswer()
     {
         if (SelectedAnswer is null || CurrentQuestion is null || IsAnswerChecked) return;
@@ -105,14 +95,7 @@ public class PracticeViewModel : BaseViewModel
         var correct = SelectedAnswer.IsCorrect;
         if (correct) _correctCount++;
 
-        _progress.RecordAnswer(new UserAnswer
-        {
-            UserID = _session.CurrentUser?.UserID ?? 0,
-            QuestionID = CurrentQuestion.QuestionID,
-            AnswerID = SelectedAnswer.AnswerID,
-            AttemptID = null,  
-            IsCorrect = correct
-        });
+        // TODO: save the user's answer to the database
 
         FeedbackMessage = correct ? "✔ תשובה נכונה!" : "✖ תשובה שגויה";
         FeedbackColor = correct ? Color.FromArgb("#2E9E5B") : Color.FromArgb("#D64545");
