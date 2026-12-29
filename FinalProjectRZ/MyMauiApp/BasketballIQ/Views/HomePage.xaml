@@ -20,14 +20,18 @@
                 <VerticalStackLayout Spacing="10">
                     <Label Text="🏀  Basketball IQ" FontSize="14" TextColor="#DDF0FF" />
                     <Label Text="{Binding Greeting}" FontSize="28" FontAttributes="Bold" TextColor="White" />
-                    <Label Text="{Binding UserProgress}" FontSize="14" TextColor="White" />
-                    <ProgressBar Progress="{Binding ProgressValue}" ProgressColor="{StaticResource Accent}" />
+                    <Label Text="{Binding UserProgress}" FontSize="14" TextColor="White"
+                           IsVisible="{Binding CanUseLearning}" />
+                    <ProgressBar Progress="{Binding ProgressValue}" ProgressColor="{StaticResource Accent}"
+                                 IsVisible="{Binding CanUseLearning}" />
+                    <Label Text="מחוברים כאורח – חוקת הכדורסל וסרטוני ההדרכה זמינים עבורכם" FontSize="14" TextColor="White"
+                           IsVisible="{Binding IsGuestView}" />
                 </VerticalStackLayout>
             </Border>
 
             <Label Text="במה נתמקד היום?" Style="{StaticResource SectionLabel}" />
 
-            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="14" RowSpacing="14">
+            <Grid IsVisible="{Binding CanUseLearning}" ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="14" RowSpacing="14">
 
                 <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource Card}" Padding="14,20">
                     <Border.GestureRecognizers>
@@ -94,6 +98,43 @@
                     </VerticalStackLayout>
                 </Border>
             </Grid>
+
+            <VerticalStackLayout IsVisible="{Binding IsGuestView}" Spacing="14">
+
+                <Border Style="{StaticResource Card}" Padding="18,16">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NavigateToRulesCommand}" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout Spacing="16" VerticalOptions="Center">
+                        <Border WidthRequest="64" HeightRequest="64" BackgroundColor="#E3F1FC"
+                                Stroke="Transparent" StrokeShape="RoundRectangle 32" VerticalOptions="Center">
+                            <Label Text="📖" FontSize="30" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <VerticalStackLayout VerticalOptions="Center" Spacing="4">
+                            <Label Text="לימוד החוקה" FontAttributes="Bold" FontSize="18" />
+                            <Label Text="קראו את חוקת הכדורסל לפי נושאים" Style="{StaticResource MutedLabel}" />
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Padding="18,16">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NavigateToVideosCommand}" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout Spacing="16" VerticalOptions="Center">
+                        <Border WidthRequest="64" HeightRequest="64" BackgroundColor="#FDE3E3"
+                                Stroke="Transparent" StrokeShape="RoundRectangle 32" VerticalOptions="Center">
+                            <Label Text="🎬" FontSize="30" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <VerticalStackLayout VerticalOptions="Center" Spacing="4">
+                            <Label Text="סרטוני הדרכה" FontAttributes="Bold" FontSize="18" />
+                            <Label Text="צפו בסרטוני ההדרכה של האפליקציה" Style="{StaticResource MutedLabel}" />
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="BasketballIQ.Views.AdminUsersPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:BasketballIQ.ViewModels"
+             x:DataType="vm:AdminUsersViewModel"
+             Title="{Binding Title}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="🏠 ראשי" Command="{Binding HomeCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <CollectionView ItemsSource="{Binding Users}" Margin="12">
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="vm:UserItemViewModel">
+                <Border Style="{StaticResource Card}" Margin="0,6">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="{Binding FullName}" FontAttributes="Bold" FontSize="18" />
+                        <Label Text="{Binding Username, StringFormat='שם משתמש: {0}'}" Style="{StaticResource MutedLabel}" />
+                        <Label Text="{Binding Email, StringFormat='אימייל: {0}'}" Style="{StaticResource MutedLabel}" />
+                        <Label Text="{Binding RoleText, StringFormat='תפקיד: {0}'}" Style="{StaticResource MutedLabel}" />
+                        <Label Text="{Binding StatusText, StringFormat='סטטוס: {0}'}" Style="{StaticResource MutedLabel}" />
+                        <FlexLayout Wrap="Wrap" Direction="Row" Margin="0,6,0,0">
+                            <Button Text="עריכה" Command="{Binding EditCommand}"
+                                    Style="{StaticResource SecondaryButton}" HeightRequest="40" FontSize="14"
+                                    Margin="0,0,6,6" />
+                            <Button Text="{Binding BlockButtonText}" Command="{Binding ToggleBlockCommand}"
+                                    IsEnabled="{Binding CanManage}"
+                                    Style="{StaticResource SecondaryButton}" HeightRequest="40" FontSize="14"
+                                    Margin="0,0,6,6" />
+                            <Button Text="{Binding AdminButtonText}" Command="{Binding ToggleAdminCommand}"
+                                    IsEnabled="{Binding CanManage}"
+                                    Style="{StaticResource SecondaryButton}" HeightRequest="40" FontSize="14"
+                                    Margin="0,0,6,6" />
+                            <Button Text="מחיקה" Command="{Binding DeleteCommand}"
+                                    IsEnabled="{Binding CanManage}"
+                                    Style="{StaticResource DangerButton}" HeightRequest="40" FontSize="14"
+                                    Margin="0,0,6,6" />
+                        </FlexLayout>
+                    </VerticalStackLayout>
+                </Border>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+</ContentPage>

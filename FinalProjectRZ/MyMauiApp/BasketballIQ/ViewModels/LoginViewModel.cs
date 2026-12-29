@@ -32,6 +32,7 @@ public class LoginViewModel : BaseViewModel
 
     public ICommand LoginCommand { get; }
     public ICommand GoToRegisterCommand { get; }
+    public ICommand GoToGuestRegisterCommand { get; }
 
     public LoginViewModel(IDatabaseService dbService)
     {
@@ -40,6 +41,7 @@ public class LoginViewModel : BaseViewModel
         Title = "התחברות";
         LoginCommand = new Command(async () => await LoginAsync());
         GoToRegisterCommand = new Command(async () => await Shell.Current.GoToAsync("//" + Routes.Register));
+        GoToGuestRegisterCommand = new Command(async () => await Shell.Current.GoToAsync(Routes.GuestRegister));
     }
 
     public void Reset()
@@ -67,19 +69,20 @@ public class LoginViewModel : BaseViewModel
         {
             var result = await _dbService.ValidateUserAsync(Username.Trim(), Password);
 
-            if (!result.IsSuccess)
+            if (!result.IsSuccess || result.AuthenticatedUser is null)
             {
                 ErrorMessage = result.ErrorMessage;
                 return;
             }
 
-        
-            AppSession.CurrentUser = result.AuthenticatedUser;
-            await Shell.Current.GoToAsync("//" + Routes.Home);
+            AppSession.SignIn(result.AuthenticatedUser);
+
+            string target = AppSession.IsVisitor ? Routes.GuestHome : Routes.Home;
+            await Shell.Current.GoToAsync("//" + target);
         }
-        catch (Exception)
+        catch (Exception ex)
         {
-            ErrorMessage = "אירעה שגיאה בהתחברות, נסו שוב";
+            ErrorMessage = "אירעה שגיאה בהתחברות, נסו שוב: " + ex.Message;
         }
         finally
         {

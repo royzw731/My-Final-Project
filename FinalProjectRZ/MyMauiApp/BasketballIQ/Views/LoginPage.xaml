@@ -32,6 +32,8 @@
             <Button Text="התחברות" Style="{StaticResource PrimaryButton}" Command="{Binding LoginCommand}" />
             <Button Text="אין לך חשבון? הרשמה" Style="{StaticResource SecondaryButton}"
                     Command="{Binding GoToRegisterCommand}" />
+            <Button Text="הרשמה כאורח" Style="{StaticResource SecondaryButton}"
+                    Command="{Binding GoToGuestRegisterCommand}" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

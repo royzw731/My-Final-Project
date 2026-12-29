@@ -2,6 +2,7 @@
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
 using BasketballIQ.Helpers;
+using BasketballIQ.Models;
 
 namespace BasketballIQ.ViewModels;
 
@@ -17,9 +18,8 @@ public abstract class BaseViewModel : INotifyPropertyChanged
         set => SetProperty(ref _title, value);
     }
 
-    
-    public ICommand HomeCommand { get; } =
-        new Command(async () => await Shell.Current.GoToAsync("//" + Routes.Home));
+    public ICommand HomeCommand { get; } = new Command(async () =>
+        await Shell.Current.GoToAsync("//" + (AppSession.CanUseLearning ? Routes.Home : Routes.GuestHome)));
 
     protected bool SetProperty<T>(ref T field, T value, [CallerMemberName] string? propertyName = null)
     {

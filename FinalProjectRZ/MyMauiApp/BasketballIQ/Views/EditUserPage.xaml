@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="BasketballIQ.Views.EditUserPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:BasketballIQ.ViewModels"
+             x:DataType="vm:EditUserViewModel"
+             Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+
+            <Label Text="{Binding Username, StringFormat='משתמש: {0}'}" Style="{StaticResource SectionLabel}" />
+            <Label Text="מטעמי פרטיות, סיסמת המשתמש אינה מוצגת למנהל." Style="{StaticResource MutedLabel}" />
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="שם מלא" Style="{StaticResource MutedLabel}" />
+                    <Border Style="{StaticResource InputBorder}">
+                        <Entry Text="{Binding FullName}" />
+                    </Border>
+                    <Label Text="דואר אלקטרוני" Style="{StaticResource MutedLabel}" />
+                    <Border Style="{StaticResource InputBorder}">
+                        <Entry Text="{Binding Email}" Keyboard="Email" />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="הרשאת מנהל" VerticalOptions="Center" />
+                        <Switch Grid.Column="1" IsToggled="{Binding IsAdmin}" IsEnabled="{Binding CanChangeRights}"
+                                OnColor="{StaticResource Primary}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="חסום" VerticalOptions="Center" />
+                        <Switch Grid.Column="1" IsToggled="{Binding IsBlocked}" IsEnabled="{Binding CanChangeRights}"
+                                OnColor="{StaticResource Primary}" />
+                    </Grid>
+                    <Label Text="מנהל אינו יכול לשנות לעצמו הרשאות או לחסום את עצמו." Style="{StaticResource MutedLabel}"
+                           IsVisible="{Binding IsSelf}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="שמירה" Style="{StaticResource PrimaryButton}" Command="{Binding SaveCommand}" />
+            <Button Text="ביטול" Style="{StaticResource SecondaryButton}" Command="{Binding CancelCommand}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

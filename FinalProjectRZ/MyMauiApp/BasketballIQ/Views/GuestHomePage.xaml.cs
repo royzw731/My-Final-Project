@@ -2,11 +2,11 @@ using BasketballIQ.ViewModels;
 
 namespace BasketballIQ.Views;
 
-public partial class SettingsPage : ContentPage
+public partial class GuestHomePage : ContentPage
 {
-    private readonly SettingsViewModel _viewModel;
+    private readonly GuestHomeViewModel _viewModel;
 
-    public SettingsPage(SettingsViewModel viewModel)
+    public GuestHomePage(GuestHomeViewModel viewModel)
     {
         InitializeComponent();
         BindingContext = _viewModel = viewModel;

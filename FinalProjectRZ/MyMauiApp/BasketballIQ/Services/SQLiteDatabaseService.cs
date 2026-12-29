@@ -13,12 +13,10 @@ public class SQLiteDatabaseService : IDatabaseService
     private SQLiteAsyncConnection? _connection;
     private readonly SemaphoreSlim _initLock = new(1, 1);
 
-
     public async Task InitializeAsync()
     {
         if (_connection != null)
             return;
-
 
         await _initLock.WaitAsync();
         try
@@ -49,7 +47,6 @@ public class SQLiteDatabaseService : IDatabaseService
 
     private static async Task SeedInitialDataAsync(SQLiteAsyncConnection db)
     {
-     
         if (await db.Table<User>().CountAsync() == 0)
         {
             var (hash, salt) = PasswordHasher.HashPassword("Admin123!");
@@ -65,135 +62,32 @@ public class SQLiteDatabaseService : IDatabaseService
             });
         }
 
-       
         if (await db.Table<CategoryModel>().CountAsync() == 0)
-        {
-            await db.InsertAllAsync(new[]
-            {
-                new CategoryModel { CategoryName = "חוקי יסוד", Description = "הרכב הקבוצה, ניקוד ומהלך המשחק הבסיסי" },
-                new CategoryModel { CategoryName = "עבירות והפרות", Description = "הליכות, דריבל כפול ועבירות אישיות" },
-                new CategoryModel { CategoryName = "זמנים ושעון", Description = "שעון התקפה וחוק שלוש השניות" }
-            });
-        }
+            await db.InsertAllAsync(SampleData.GetCategories());
 
- 
         if (await db.Table<QuestionModel>().CountAsync() == 0)
         {
-            var categories = await db.Table<CategoryModel>().ToListAsync();
-            int basics = categories.First(c => c.CategoryName == "חוקי יסוד").CategoryID;
-            int fouls = categories.First(c => c.CategoryName == "עבירות והפרות").CategoryID;
-            int timing = categories.First(c => c.CategoryName == "זמנים ושעון").CategoryID;
+            var questions = SampleData.GetQuestions();
+            var answers = new List<AnswerModel>();
 
-            await AddQuestionAsync(db, basics,
-                "כמה שחקנים מכל קבוצה נמצאים במגרש בו-זמנית?", Easy,
-                "בכל קבוצה יש חמישה שחקנים על המגרש בכל רגע נתון, והשאר ממתינים על הספסל.",
-                "חוקי FIBA – הרכב הקבוצה",
-                ("4", false), ("5", true), ("6", false), ("7", false));
-
-            await AddQuestionAsync(db, basics,
-                "כמה נקודות מקבלת קבוצה על קליעה מחוץ לקשת (קו השלוש)?", Easy,
-                "קליעה מחוץ לקשת שווה שלוש נקודות, וקליעה מתוך הקשת שווה שתיים.",
-                "חוקי FIBA – ניקוד",
-                ("1", false), ("2", false), ("3", true), ("4", false));
-
-            await AddQuestionAsync(db, fouls,
-                "מהי \"הליכה\" (Traveling)?", Medium,
-                "הליכה היא ביצוע יותר מדי צעדים עם הכדור ביד, בלי לדרדר אותו.",
-                "חוקי FIBA – הליכה",
-                ("ביצוע יותר מדי צעדים עם הכדור ביד ללא דריבל", true),
-                ("דריבל בשתי ידיים בו-זמנית", false),
-                ("יציאת הכדור אל מחוץ לקווי המגרש", false),
-                ("שהייה באזור הצבוע יותר משלוש שניות", false));
-
-            await AddQuestionAsync(db, fouls,
-                "לפי חוקי FIBA, כמה עבירות אישיות פוסלות שחקן מהמשך המשחק?", Hard,
-                "ב-FIBA שחקן שצבר חמש עבירות יוצא מהמשחק. ב-NBA המספר הוא שש.",
-                "חוקי FIBA – עבירות אישיות",
-                ("3", false), ("4", false), ("5", true), ("6", false));
-
-            await AddQuestionAsync(db, timing,
-                "לפי חוקי FIBA, בתוך כמה שניות על ההתקפה לזרוק לסל?", Medium,
-                "לקבוצה בהתקפה יש 24 שניות לבצע זריקה שמגיעה לטבעת.",
-                "חוקי FIBA – שעון התקפה",
-                ("14", false), ("24", true), ("30", false), ("35", false));
-
-            await AddQuestionAsync(db, timing,
-                "מה קובע חוק שלוש השניות?", Medium,
-                "שחקן התקפה אינו רשאי להישאר באזור הצבוע של היריב יותר משלוש שניות רצופות כשהקבוצה שלו שולטת בכדור.",
-                "חוקי FIBA – שלוש שניות",
-                ("שחקן התקפה לא יישאר באזור הצבוע יותר משלוש שניות רצופות", true),
-                ("יש לבצע החלפה כל שלוש שניות", false),
-                ("יש לעבור את חצי המגרש בתוך שלוש שניות", false),
-                ("אסור לדרדר את הכדור יותר משלוש שניות", false));
-        }
-
-   
-        if (await db.Table<TestModel>().CountAsync() == 0)
-        {
-            await db.InsertAllAsync(new[]
+            foreach (var question in questions)
             {
-                new TestModel { TestName = "מבחן מקדים", NumberOfQuestions = 4, TimeLimit = 5 },
-                new TestModel { TestName = "מבחן חוקי הכדורסל המלא", NumberOfQuestions = 6, TimeLimit = 10 }
-            });
-        }
-
-     
-        if (await db.Table<VideoModel>().CountAsync() == 0)
-        {
-            var categories = await db.Table<CategoryModel>().ToListAsync();
-            int basics = categories.First(c => c.CategoryName == "חוקי יסוד").CategoryID;
-            int fouls = categories.First(c => c.CategoryName == "עבירות והפרות").CategoryID;
-            int timing = categories.First(c => c.CategoryName == "זמנים ושעון").CategoryID;
-
-         
-            await db.InsertAllAsync(new[]
-            {
-                new VideoModel
+                await db.InsertAsync(question);
+                foreach (var answer in question.Answers)
                 {
-                    VideoTitle = "חוקי הכדורסל למתחילים",
-                    VideoURL = "https://www.youtube.com/results?search_query=basketball+rules+for+beginners",
-                    Description = "סקירה כללית של חוקי המשחק",
-                    CategoryID = basics
-                },
-                new VideoModel
-                {
-                    VideoTitle = "הליכה ודריבל כפול",
-                    VideoURL = "https://www.youtube.com/results?search_query=basketball+traveling+double+dribble",
-                    Description = "הסבר על ההבדל בין הליכה לדריבל כפול",
-                    CategoryID = fouls
-                },
-                new VideoModel
-                {
-                    VideoTitle = "שעון התקפה וחוק שלוש השניות",
-                    VideoURL = "https://www.youtube.com/results?search_query=basketball+shot+clock+three+seconds+rule",
-                    Description = "הסבר על חוקי הזמן במשחק",
-                    CategoryID = timing
+                    answer.QuestionID = question.QuestionID;
+                    answers.Add(answer);
                 }
-            });
+            }
+
+            await db.InsertAllAsync(answers);
         }
-    }
 
-    private static async Task AddQuestionAsync(
-        SQLiteAsyncConnection db, int categoryId, string text, string difficulty,
-        string explanation, string ruleReference,
-        params (string Text, bool IsCorrect)[] answers)
-    {
-        var question = new QuestionModel
-        {
-            QuestionText = text,
-            Difficulty = difficulty,
-            Explanation = explanation,
-            RuleReference = ruleReference,
-            CategoryID = categoryId
-        };
-        await db.InsertAsync(question);
+        if (await db.Table<TestModel>().CountAsync() == 0)
+            await db.InsertAllAsync(SampleData.GetTests());
 
-        await db.InsertAllAsync(answers.Select(a => new AnswerModel
-        {
-            QuestionID = question.QuestionID,
-            AnswerText = a.Text,
-            IsCorrect = a.IsCorrect
-        }));
+        if (await db.Table<VideoModel>().CountAsync() == 0)
+            await db.InsertAllAsync(SampleData.GetVideos());
     }
 
     public async Task<User?> GetUserAsync(string username)
@@ -226,14 +120,31 @@ public class SQLiteDatabaseService : IDatabaseService
             .CountAsync() > 0;
     }
 
-    public async Task<AuthResult> RegisterUserAsync(User user, string password)
+    public Task<AuthResult> RegisterUserAsync(User user, string password) =>
+        InsertSelfRegisteredUserAsync(user, password, UserRoles.Registered);
+
+    public async Task<AuthResult> RegisterGuestAsync(User user, string password)
+    {
+        user.FullName = (user.FullName ?? string.Empty).Trim();
+        user.Username = (user.Username ?? string.Empty).Trim();
+        user.Email = (user.Email ?? string.Empty).Trim();
+
+        if (user.FullName.Length == 0 || user.Username.Length < 3 || user.Email.Length == 0)
+            return AuthResult.Fail("יש למלא שם מלא, שם משתמש (3 תווים לפחות) ואימייל");
+
+        if (!IsValidPassword(password ?? string.Empty))
+            return AuthResult.Fail("הסיסמה חייבת להכיל לפחות 6 תווים, כולל אות וספרה");
+
+        return await InsertSelfRegisteredUserAsync(user, password!, UserRoles.Guest);
+    }
+
+    private async Task<AuthResult> InsertSelfRegisteredUserAsync(User user, string password, string role)
     {
         await InitializeAsync();
 
         user.Username = user.Username.Trim();
         user.Email = user.Email.Trim();
 
-       
         if (await DoesUserExistAsync(user.Username))
             return AuthResult.Fail("שם המשתמש כבר קיים במערכת");
 
@@ -243,7 +154,8 @@ public class SQLiteDatabaseService : IDatabaseService
         var (hash, salt) = PasswordHasher.HashPassword(password);
         user.PasswordHash = hash;
         user.Salt = salt;
-        user.Role = UserRoles.Registered; 
+        user.Role = role;
+        user.IsBlocked = false;
         user.CreatedAt = DateTime.Now;
 
         try
@@ -266,7 +178,129 @@ public class SQLiteDatabaseService : IDatabaseService
         if (user == null || !PasswordHasher.Verify(password, user.PasswordHash, user.Salt))
             return AuthResult.Fail("שם משתמש או סיסמה שגויים");
 
+        if (user.IsBlocked)
+            return AuthResult.Fail("החשבון חסום. פנו למנהל המערכת");
+
         return AuthResult.Ok(user, $"ברוך הבא, {user.FullName}");
+    }
+
+    private static void RequireAdmin()
+    {
+        if (!AppSession.IsAdmin)
+            throw new UnauthorizedAccessException("פעולה זו מותרת למנהל מערכת בלבד");
+    }
+
+    private static void RequireLoggedIn()
+    {
+        if (!AppSession.IsLoggedIn)
+            throw new UnauthorizedAccessException("יש להתחבר כדי לבצע פעולה זו");
+    }
+
+    private static bool IsValidPassword(string password) =>
+        password.Length >= 6 && password.Any(char.IsLetter) && password.Any(char.IsDigit);
+
+    public async Task<List<User>> GetAllUsersAsync()
+    {
+        RequireAdmin();
+        await InitializeAsync();
+        return await _connection!.Table<User>().OrderBy(u => u.Username).ToListAsync();
+    }
+
+    public async Task<AuthResult> UpdateOwnProfileAsync(string fullName, string email)
+    {
+        RequireLoggedIn();
+        await InitializeAsync();
+
+        var me = AppSession.CurrentUser!;
+        email = (email ?? string.Empty).Trim();
+        var normalizedEmail = email.ToLower();
+
+        if (await _connection!.Table<User>()
+                .Where(u => u.Email.ToLower() == normalizedEmail && u.UserID != me.UserID)
+                .CountAsync() > 0)
+            return AuthResult.Fail("כתובת האימייל כבר רשומה במערכת");
+
+        me.FullName = fullName.Trim();
+        me.Email = email;
+        await _connection.UpdateAsync(me);
+
+        AppSession.Refresh(me);
+        return AuthResult.Ok(me, "הפרטים נשמרו");
+    }
+
+    public async Task<AuthResult> ChangeOwnPasswordAsync(string currentPassword, string newPassword)
+    {
+        RequireLoggedIn();
+        await InitializeAsync();
+
+        var me = AppSession.CurrentUser!;
+
+        if (!PasswordHasher.Verify(currentPassword, me.PasswordHash, me.Salt))
+            return AuthResult.Fail("הסיסמה הנוכחית שגויה");
+
+        if (!IsValidPassword(newPassword))
+            return AuthResult.Fail("הסיסמה החדשה חייבת להכיל לפחות 6 תווים, כולל אות וספרה");
+
+        var (hash, salt) = PasswordHasher.HashPassword(newPassword);
+        me.PasswordHash = hash;
+        me.Salt = salt;
+        await _connection!.UpdateAsync(me);
+
+        return AuthResult.Ok(me, "הסיסמה עודכנה");
+    }
+
+    public async Task<AuthResult> AdminUpdateUserAsync(int userId, string fullName, string email, string role, bool isBlocked)
+    {
+        RequireAdmin();
+        await InitializeAsync();
+
+        var me = AppSession.CurrentUser!;
+        bool isSelf = userId == me.UserID;
+
+        if (isSelf && (isBlocked || role != UserRoles.Admin))
+            return AuthResult.Fail("מנהל מערכת אינו יכול לחסום את עצמו או להסיר לעצמו הרשאת מנהל");
+
+        if (role is not (UserRoles.Admin or UserRoles.Registered or UserRoles.Guest))
+            return AuthResult.Fail("תפקיד לא חוקי");
+
+        var user = await _connection!.Table<User>().Where(u => u.UserID == userId).FirstOrDefaultAsync();
+        if (user is null)
+            return AuthResult.Fail("המשתמש לא נמצא");
+
+        email = (email ?? string.Empty).Trim();
+        var normalizedEmail = email.ToLower();
+
+        if (await _connection.Table<User>()
+                .Where(u => u.Email.ToLower() == normalizedEmail && u.UserID != userId)
+                .CountAsync() > 0)
+            return AuthResult.Fail("כתובת האימייל כבר רשומה במערכת");
+
+        user.FullName = fullName.Trim();
+        user.Email = email;
+        user.Role = role;
+        user.IsBlocked = isBlocked;
+        await _connection.UpdateAsync(user);
+
+        AppSession.Refresh(user);
+        return AuthResult.Ok(user, "המשתמש עודכן");
+    }
+
+    public async Task<AuthResult> DeleteUserAsync(int userId)
+    {
+        RequireAdmin();
+        await InitializeAsync();
+
+        if (userId == AppSession.CurrentUser!.UserID)
+            return AuthResult.Fail("מנהל מערכת אינו יכול למחוק את חשבונו");
+
+        await _connection!.RunInTransactionAsync(conn =>
+        {
+            conn.Execute("DELETE FROM UserAnswers WHERE UserID = ?", userId);
+            conn.Execute("DELETE FROM TestAttempts WHERE UserID = ?", userId);
+            conn.Execute("DELETE FROM Users WHERE UserID = ?", userId);
+        });
+
+        return new AuthResult { IsSuccess = true, Message = "המשתמש נמחק" };
     }
 
     public async Task<List<CategoryModel>> GetCategoriesAsync()
@@ -282,7 +316,6 @@ public class SQLiteDatabaseService : IDatabaseService
             ? await _connection!.UpdateAsync(category)
             : await _connection!.InsertAsync(category);
     }
-
 
     public async Task<int> DeleteCategoryAsync(CategoryModel category)
     {
@@ -303,7 +336,6 @@ public class SQLiteDatabaseService : IDatabaseService
         return rows;
     }
 
-   
     public async Task<List<QuestionModel>> GetQuestionsAsync(QuestionFilterCriteria? criteria = null)
     {
         await InitializeAsync();
@@ -357,7 +389,6 @@ public class SQLiteDatabaseService : IDatabaseService
 
         return question;
     }
-
 
     public async Task<int> SaveQuestionAsync(QuestionModel question)
     {
@@ -428,7 +459,6 @@ public class SQLiteDatabaseService : IDatabaseService
         _ => 3
     };
 
-
     public async Task<List<TestModel>> GetTestsAsync()
     {
         await InitializeAsync();
@@ -443,7 +473,6 @@ public class SQLiteDatabaseService : IDatabaseService
             : await _connection!.InsertAsync(test);
     }
 
-   
     public async Task<int> DeleteTestAsync(TestModel test)
     {
         await InitializeAsync();
@@ -494,7 +523,6 @@ public class SQLiteDatabaseService : IDatabaseService
             .Where(a => a.UserID == userId)
             .ToListAsync();
     }
-
 
     public async Task<List<VideoModel>> GetVideosAsync(int? categoryId = null)
     {

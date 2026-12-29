@@ -10,7 +10,6 @@
        Shell.TitleColor="White"
        Shell.FlyoutBackgroundColor="White">
 
-    <!-- כותרת התפריט -->
     <Shell.FlyoutHeader>
         <Grid HeightRequest="190" Padding="24">
             <Grid.Background>
@@ -25,12 +24,11 @@
                     <Label Text="🏀" FontSize="34" HorizontalOptions="Center" VerticalOptions="Center" />
                 </Border>
                 <Label Text="Basketball IQ" FontSize="25" FontAttributes="Bold" TextColor="White" Margin="0,8,0,0" />
-                <Label Text="Know the Rules. Master the Game" FontSize="12" TextColor="#DDF0FF" />
+                <Label Text="{Binding StatusText}" FontSize="13" TextColor="#DDF0FF" />
             </VerticalStackLayout>
         </Grid>
     </Shell.FlyoutHeader>
 
-    <!-- עיצוב פריט בתפריט (הפריט הנבחר מודגש) -->
     <Shell.ItemTemplate>
         <DataTemplate>
             <Grid HeightRequest="54" Padding="22,0">
@@ -50,15 +48,11 @@
         </DataTemplate>
     </Shell.ItemTemplate>
 
-    <!-- עיצוב פריט ההתנתקות -->
-    <Shell.MenuItemTemplate>
-        <DataTemplate>
-            <Grid HeightRequest="54" Padding="22,0">
-                <Label Text="{Binding Text}" VerticalOptions="Center" FontSize="17"
-                       FontAttributes="Bold" TextColor="{StaticResource Error}" />
-            </Grid>
-        </DataTemplate>
-    </Shell.MenuItemTemplate>
+    <Shell.FlyoutFooter>
+        <Grid Padding="22,10" IsVisible="{Binding IsLoggedIn}">
+            <Button Text="🚪   התנתקות" Style="{StaticResource DangerButton}" Command="{Binding LogoutCommand}" />
+        </Grid>
+    </Shell.FlyoutFooter>
 
     <ShellContent Route="SplashPage"
                   ContentTemplate="{DataTemplate views:SplashPage}"
@@ -70,27 +64,31 @@
                   ContentTemplate="{DataTemplate views:RegisterPage}"
                   FlyoutItemIsVisible="False" />
 
-    <FlyoutItem Title="🏠   ראשי" Route="HomePage">
+    <FlyoutItem Title="🏠   ראשי" Route="GuestHomePage" IsVisible="{Binding IsVisitor}">
+        <ShellContent ContentTemplate="{DataTemplate views:GuestHomePage}" />
+    </FlyoutItem>
+    <FlyoutItem Title="🏠   ראשי" Route="HomePage" IsVisible="{Binding CanUseLearning}">
         <ShellContent ContentTemplate="{DataTemplate views:HomePage}" />
     </FlyoutItem>
     <FlyoutItem Title="📖   חוקת הכדורסל" Route="RulesPage">
         <ShellContent ContentTemplate="{DataTemplate views:RulesPage}" />
     </FlyoutItem>
-    <FlyoutItem Title="✏️   תרגול" Route="PracticeTopicsPage">
+    <FlyoutItem Title="✏️   תרגול" Route="PracticeTopicsPage" IsVisible="{Binding CanUseLearning}">
         <ShellContent ContentTemplate="{DataTemplate views:PracticeTopicsPage}" />
     </FlyoutItem>
-    <FlyoutItem Title="📝   מבחנים" Route="TestsPage">
+    <FlyoutItem Title="📝   מבחנים" Route="TestsPage" IsVisible="{Binding CanUseLearning}">
         <ShellContent ContentTemplate="{DataTemplate views:TestsPage}" />
     </FlyoutItem>
-    <FlyoutItem Title="📈   התקדמות אישית" Route="ProgressPage">
+    <FlyoutItem Title="📈   התקדמות אישית" Route="ProgressPage" IsVisible="{Binding CanUseLearning}">
         <ShellContent ContentTemplate="{DataTemplate views:ProgressPage}" />
     </FlyoutItem>
     <FlyoutItem Title="🎬   סרטוני הדרכה" Route="VideosPage">
         <ShellContent ContentTemplate="{DataTemplate views:VideosPage}" />
     </FlyoutItem>
-    <FlyoutItem Title="⚙️   הגדרות" Route="SettingsPage">
-        <ShellContent ContentTemplate="{DataTemplate views:SettingsPage}" />
+    <FlyoutItem Title="👤   הפרופיל שלי" Route="ProfilePage" IsVisible="{Binding IsMember}">
+        <ShellContent ContentTemplate="{DataTemplate views:ProfilePage}" />
     </FlyoutItem>
-
-    <MenuItem Text="🚪   התנתקות" Clicked="OnLogoutClicked" />
+    <FlyoutItem Title="🛠️   ניהול משתמשים" Route="AdminUsersPage" IsVisible="{Binding IsAdmin}">
+        <ShellContent ContentTemplate="{DataTemplate views:AdminUsersPage}" />
+    </FlyoutItem>
 </Shell>

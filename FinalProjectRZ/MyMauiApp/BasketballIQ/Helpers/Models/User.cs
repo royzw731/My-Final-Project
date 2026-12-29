@@ -3,7 +3,6 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace BasketballIQ.Models;
 
-
 [SQLite.Table("Users")]
 public class User
 {
@@ -19,12 +18,12 @@ public class User
     [Unique, NotNull]
     public string Email { get; set; } = string.Empty;
 
-  
     public string UserType { get; set; } = string.Empty;
 
-    
     [Indexed, NotNull]
     public string Role { get; set; } = UserRoles.Registered;
+
+    public bool IsBlocked { get; set; }
 
     [NotNull]
     public string PasswordHash { get; set; } = string.Empty;
@@ -33,7 +32,6 @@ public class User
     public string Salt { get; set; } = string.Empty;
 
     public DateTime CreatedAt { get; set; } = DateTime.Now;
-
 
     [Ignore]
     public bool IsAdmin => Role == UserRoles.Admin;
@@ -45,4 +43,7 @@ public class User
         UserRoles.Registered => "רשום",
         _ => "אורח"
     };
+
+    [Ignore]
+    public string StatusText => IsBlocked ? "חסום" : "פעיל";
 }

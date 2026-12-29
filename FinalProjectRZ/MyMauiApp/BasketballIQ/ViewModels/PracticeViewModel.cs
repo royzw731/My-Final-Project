@@ -1,6 +1,7 @@
 ﻿using System.Windows.Input;
 using BasketballIQ.Helpers;
 using BasketballIQ.Models;
+using BasketballIQ.Services;
 
 namespace BasketballIQ.ViewModels;
 
@@ -8,6 +9,7 @@ namespace BasketballIQ.ViewModels;
 [QueryProperty(nameof(CategoryId), "categoryId")]
 public class PracticeViewModel : BaseViewModel
 {
+    private readonly IDatabaseService _db;
     private List<QuestionModel> _questions = new();
     private int _index;
     private int _correctCount;
@@ -27,7 +29,7 @@ public class PracticeViewModel : BaseViewModel
         set
         {
             _categoryId = value;
-            LoadQuestions();
+            _ = LoadQuestionsAsync();
         }
     }
 
@@ -62,18 +64,18 @@ public class PracticeViewModel : BaseViewModel
     public ICommand NextQuestionCommand { get; }
     public ICommand ShowExplanationCommand { get; }
 
-    public PracticeViewModel()
+    public PracticeViewModel(IDatabaseService db)
     {
+        _db = db;
         Title = "תרגול שאלות";
         CheckAnswerCommand = new Command(CheckAnswer, () => SelectedAnswer is not null && !IsAnswerChecked);
         NextQuestionCommand = new Command(async () => await NextQuestionAsync());
         ShowExplanationCommand = new Command(async () => await ShowExplanationAsync());
     }
 
-    private void LoadQuestions()
+    private async Task LoadQuestionsAsync()
     {
-        // TODO: load the questions of _categoryId from IDatabaseService
-        _questions = new List<QuestionModel>();
+        _questions = await _db.GetQuestionsAsync(new QuestionFilterCriteria { SelectedCategoryID = _categoryId });
         _index = 0;
         _correctCount = 0;
         ShowCurrent();
@@ -92,14 +94,27 @@ public class PracticeViewModel : BaseViewModel
     {
         if (SelectedAnswer is null || CurrentQuestion is null || IsAnswerChecked) return;
 
-        var correct = SelectedAnswer.IsCorrect;
+        var answer = SelectedAnswer;
+        var question = CurrentQuestion;
+        var correct = answer.IsCorrect;
         if (correct) _correctCount++;
 
-        // TODO: save the user's answer to the database
+        _ = SaveAnswerAsync(question, answer);
 
         FeedbackMessage = correct ? "✔ תשובה נכונה!" : "✖ תשובה שגויה";
         FeedbackColor = correct ? Color.FromArgb("#2E9E5B") : Color.FromArgb("#D64545");
         IsAnswerChecked = true;
+    }
+
+    private async Task SaveAnswerAsync(QuestionModel question, AnswerModel answer)
+    {
+        await _db.SaveUserAnswerAsync(new UserAnswer
+        {
+            UserID = AppSession.CurrentUser?.UserID ?? 0,
+            QuestionID = question.QuestionID,
+            AnswerID = answer.AnswerID,
+            IsCorrect = answer.IsCorrect
+        });
     }
 
     private async Task NextQuestionAsync()
